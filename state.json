@@ -1,0 +1,21 @@
+{
+  "vix": {
+    "level": -1,
+    "calm_armed": false,
+    "fail": 0
+  },
+  "rsi": {
+    "SPY": {
+      "os": -1,
+      "ob": -1
+    },
+    "QQQ": {
+      "os": -1,
+      "ob": -1
+    },
+    "SOXX": {
+      "os": -1,
+      "ob": -1
+    }
+  }
+}
