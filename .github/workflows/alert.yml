@@ -1,0 +1,49 @@
+name: trend-alert
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # 5분마다(GitHub 사정으로 몇 분 늦을 수 있음)
+  workflow_dispatch:         # 수동 실행 / 외부 크론(cron-job.org) 호출용
+    inputs:
+      test:
+        description: "테스트 알림 보내기"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trend-alert
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
+      PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 테스트 알림
+        if: ${{ github.event.inputs.test == 'true' }}
+        run: python monitor.py --test
+      - name: 점검
+        if: ${{ github.event.inputs.test != 'true' }}
+        run: python monitor.py
+      - name: 상태 저장(중복 알림 방지용)
+        if: ${{ github.event.inputs.test != 'true' }}
+        run: |
+          git config user.name "trend-alert-bot"
+          git config user.email "trend-alert-bot@users.noreply.github.com"
+          git add state.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "state: $(date -u +%FT%TZ)" -q
+          git pull --rebase -q && git push -q

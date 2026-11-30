@@ -1,0 +1,36 @@
+{
+  "_설명": "숫자만 바꾸면 기준이 바뀝니다. 저장소에 커밋하면 다음 실행부터 적용.",
+
+  "vix": {
+    "symbol": "^VIX",
+    "levels": [
+      {"name": "주의",        "at": 30, "priority": "high",      "message": "VIX 30 돌파. 분할매수 준비 구간."},
+      {"name": "진입 경보",   "at": 35, "priority": "high",      "message": "VIX 35 돌파. 1차 분할 진입 검토."},
+      {"name": "강력 진입",   "at": 40, "priority": "emergency", "message": "VIX 40 돌파! 강력 진입 구간. 지금 확인하세요."},
+      {"name": "극단 공포",   "at": 50, "priority": "emergency", "message": "VIX 50 돌파! 역사적 공포 구간. 추가 분할 진입 검토."}
+    ],
+    "reset_gap": 2.0,
+    "calm_below": 20,
+    "calm_message": "VIX가 20 아래로 안정. 공포 구간 종료, 익절·비중 점검 타이밍."
+  },
+
+  "rsi": {
+    "period": 14,
+    "symbols": ["SPY", "QQQ", "SOXX"],
+    "oversold": [
+      {"name": "RSI 40 이하", "at": 40, "priority": "high",   "message": "장기 우상향 종목의 눌림 구간. 분할매수 후보."},
+      {"name": "RSI 30 이하", "at": 30, "priority": "high",   "message": "과매도. 강한 매수 후보."}
+    ],
+    "overbought": [
+      {"name": "RSI 70 이상", "at": 70, "priority": "normal", "message": "과열 구간. 일부 익절 검토."},
+      {"name": "RSI 80 이상", "at": 80, "priority": "high",   "message": "극단 과열. 익절 비중 확대 검토."}
+    ],
+    "reset_gap": 3.0
+  },
+
+  "heartbeat": {
+    "enabled": true,
+    "hour_kst": 22,
+    "_설명": "매일 이 시각(한국시간)에 '경보기 정상 작동 중 + 현재 VIX/RSI' 요약을 한 번 보냅니다. 이게 안 오면 경보기가 멈춘 것."
+  }
+}
