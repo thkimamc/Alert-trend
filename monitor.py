@@ -242,6 +242,14 @@ def run(args) -> int:
                    f"{lv['message']}\n\n기준 {lv['at']} 이상 · {stamp}\n시세 시각 {vix_at.astimezone(KST):%H:%M} KST",
                    lv["priority"], dry)
         vs["level"] = new
+        if vcfg.get("low_levels"):
+            low_new, low_fire = level_down(vix, vcfg["low_levels"], vs.get("low", -1), vcfg.get("low_reset_gap", 1.0))
+            if low_fire is not None:
+                lv = vcfg["low_levels"][low_fire]
+                notify(f"VIX {vix:.2f} · {lv['name']}",
+                       f"{lv['message']}\n\n기준 {lv['at']} 이하 · {stamp}\n시세 시각 {vix_at.astimezone(KST):%H:%M} KST",
+                       lv["priority"], dry)
+            vs["low"] = low_new
         if new >= 0:
             vs["calm_armed"] = True
         if vs.get("calm_armed") and vix < vcfg["calm_below"]:

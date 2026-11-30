@@ -10,6 +10,11 @@
       {"name": "극단 공포",   "at": 50, "priority": "emergency", "message": "VIX 50 돌파! 역사적 공포 구간. 추가 분할 진입 검토."}
     ],
     "reset_gap": 2.0,
+    "low_levels": [
+      {"name": "안일 구간",      "at": 12, "priority": "high",      "message": "VIX 12 이하. 시장이 지나치게 낙관적. 일부 익절·현금 비중 확대 검토."},
+      {"name": "극단 안일",      "at": 10, "priority": "emergency", "message": "VIX 10 이하! 역사적 저점권(2017년 최저 8.56). 익절·헤지 강력 검토."}
+    ],
+    "low_reset_gap": 1.0,
     "calm_below": 20,
     "calm_message": "VIX가 20 아래로 안정. 공포 구간 종료, 익절·비중 점검 타이밍."
   },
