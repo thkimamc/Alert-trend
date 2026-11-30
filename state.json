@@ -2,7 +2,8 @@
   "vix": {
     "level": -1,
     "calm_armed": false,
-    "fail": 0
+    "fail": 0,
+    "low": -1
   },
   "rsi": {
     "SPY": {
